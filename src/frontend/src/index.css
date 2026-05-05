@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans";
+    --font-body: "Satoshi";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.75rem;
+
+    --background: 0.99 0.005 260;
+    --foreground: 0.15 0.01 260;
+    --card: 1.0 0.0 0;
+    --card-foreground: 0.15 0.01 260;
+    --popover: 1.0 0.0 0;
+    --popover-foreground: 0.15 0.01 260;
+
+    --primary: 0.35 0.18 260;
+    --primary-foreground: 0.98 0.005 260;
+
+    --secondary: 0.95 0.01 260;
+    --secondary-foreground: 0.28 0.015 260;
+    --muted: 0.95 0.01 260;
+    --muted-foreground: 0.5 0.012 260;
+
+    --accent: 0.68 0.22 55;
+    --accent-foreground: 0.15 0.01 55;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --border: 0.9 0.01 260;
+    --input: 0.9 0.01 260;
+    --ring: 0.35 0.18 260;
+
+    --chart-1: 0.35 0.18 260;
+    --chart-2: 0.68 0.22 55;
+    --chart-3: 0.65 0.18 145;
+    --chart-4: 0.72 0.15 85;
+    --chart-5: 0.55 0.18 150;
+
+    --sidebar: 0.99 0.005 260;
+    --sidebar-foreground: 0.15 0.01 260;
+    --sidebar-primary: 0.35 0.18 260;
+    --sidebar-primary-foreground: 0.98 0.005 260;
+    --sidebar-accent: 0.95 0.01 260;
+    --sidebar-accent-foreground: 0.28 0.015 260;
+    --sidebar-border: 0.9 0.01 260;
+    --sidebar-ring: 0.35 0.18 260;
+  }
+
+  .dark {
+    --background: 0.15 0.01 260;
+    --foreground: 0.92 0.01 260;
+    --card: 0.17 0.012 260;
+    --card-foreground: 0.92 0.01 260;
+    --popover: 0.17 0.012 260;
+    --popover-foreground: 0.92 0.01 260;
+
+    --primary: 0.65 0.18 260;
+    --primary-foreground: 0.99 0.005 260;
+
+    --secondary: 0.22 0.01 260;
+    --secondary-foreground: 0.85 0.01 260;
+    --muted: 0.22 0.01 260;
+    --muted-foreground: 0.55 0.01 260;
+
+    --accent: 0.72 0.25 55;
+    --accent-foreground: 0.15 0.01 55;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --border: 0.26 0.01 260;
+    --input: 0.26 0.01 260;
+    --ring: 0.65 0.18 260;
+
+    --chart-1: 0.65 0.18 260;
+    --chart-2: 0.72 0.25 55;
+    --chart-3: 0.77 0.19 70;
+    --chart-4: 0.63 0.27 304;
+    --chart-5: 0.65 0.25 16;
+
+    --sidebar: 0.17 0.012 260;
+    --sidebar-foreground: 0.92 0.01 260;
+    --sidebar-primary: 0.65 0.18 260;
+    --sidebar-primary-foreground: 0.99 0.005 260;
+    --sidebar-accent: 0.22 0.01 260;
+    --sidebar-accent-foreground: 0.85 0.01 260;
+    --sidebar-border: 0.26 0.01 260;
+    --sidebar-ring: 0.65 0.18 260;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Satoshi";
+    src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+    font-display: swap;
+  }
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-premium {
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.12);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .badge-verified {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary font-bold text-xs tracking-wide;
+  }
+
+  .badge-accent {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent/10 text-accent font-bold text-xs tracking-wide;
+  }
+
+  .cta-primary {
+    @apply px-7 py-3.5 rounded-lg bg-primary text-primary-foreground font-bold hover:shadow-elevated transition-premium;
+  }
+
+  .cta-accent {
+    @apply px-7 py-3.5 rounded-lg bg-accent text-accent-foreground font-bold hover:shadow-elevated transition-premium;
+  }
+
+  .card-surface {
+    @apply bg-card border border-border rounded-lg shadow-subtle hover:shadow-elevated transition-smooth;
+  }
+
+  .hero-text {
+    @apply text-5xl md:text-7xl font-bold font-display tracking-tight leading-tight;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-5xl font-bold font-display tracking-tight;
+  }
+
+  .category-pill {
+    @apply inline-block px-3 py-1 rounded-full bg-muted text-muted-foreground font-semibold text-xs uppercase tracking-widest;
+  }
+}

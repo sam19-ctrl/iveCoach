@@ -1,0 +1,31 @@
+{
+  "overview": "LiveCoach is a premium coaching and tutoring marketplace where students find and book verified experts across 6 categories — Academic, Sports, Dance, Yoga, Music, and Fitness. Features real-time booking, Stripe payment, expert dashboards, and a professional admin panel.",
+  "features": [
+    "Professional landing page with hero, stats, how-it-works, testimonials, FAQ, and footer",
+    "18 sample verified experts across 6 categories with realistic Indian names and bios",
+    "Expert profile pages with verified badges, certifications, ratings, reviews, and availability calendar",
+    "Real-time booking calendar with Stripe checkout and booking confirmation",
+    "Student dashboard with upcoming sessions, past sessions, and payment history",
+    "Tutor/Coach dashboard with availability management and earnings tracker",
+    "Admin panel with user management, credential approval, booking analytics, and revenue dashboard",
+    "Search and filter by category, price range, rating, and session mode",
+    "Reviews and ratings system for each expert",
+    "Professional Login and Registration pages with Student vs Tutor/Coach flows"
+  ],
+  "category": "education-coaching",
+  "tags": [
+    "coaching",
+    "tutoring",
+    "booking",
+    "marketplace",
+    "edtech",
+    "fitness",
+    "yoga",
+    "sports",
+    "dance",
+    "music",
+    "payments",
+    "admin"
+  ],
+  "last_updated": "2026-05-04T20:05:16.125Z"
+}

@@ -1,0 +1,375 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type VideoSignal = 
+ record {
+   fromPrincipal: principal;
+   payload: text;
+   signalType: text;
+   timestamp: int;
+ };
+type VideoSessionRoom = 
+ record {
+   bookingId: text;
+   endedAt: opt int;
+   hostPrincipal: principal;
+   participantPrincipal: principal;
+   roomCode: text;
+   startedAt: opt int;
+   status: RoomStatus;
+ };
+type VerificationStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type UserStatus = 
+ variant {
+   active;
+   suspended;
+ };
+type UserStats = 
+ record {
+   active: nat;
+   admins: nat;
+   coaches: nat;
+   students: nat;
+   suspended: nat;
+   total: nat;
+   tutors: nat;
+ };
+type UserRole__1 = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserRole = 
+ variant {
+   admin;
+   coach;
+   student;
+   tutor;
+ };
+type UserProfileInput = 
+ record {
+   bio: text;
+   name: text;
+   photo: opt ExternalBlob;
+   role: UserRole;
+ };
+type UserProfile = 
+ record {
+   bio: text;
+   city: opt text;
+   createdAt: int;
+   email: text;
+   name: text;
+   phone: opt text;
+   photo: opt ExternalBlob;
+   "principal": principal;
+   role: UserRole;
+   status: UserStatus;
+ };
+type UserApprovalInfo = 
+ record {
+   "principal": principal;
+   status: ApprovalStatus;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type SessionMode = 
+ variant {
+   offline;
+   online;
+ };
+type RoomStatus = 
+ variant {
+   active;
+   ended;
+   waiting;
+ };
+type ReviewInput = 
+ record {
+   bookingId: nat;
+   comment: text;
+   instructorPrincipal: principal;
+   rating: nat;
+ };
+type Review = 
+ record {
+   bookingId: nat;
+   comment: text;
+   createdAt: int;
+   id: nat;
+   instructorPrincipal: principal;
+   rating: nat;
+   studentPrincipal: principal;
+ };
+type PaymentStatus = 
+ variant {
+   paid;
+   pending;
+   refunded;
+ };
+type InstructorProfileInput = 
+ record {
+   badgeType: opt BadgeType;
+   bio: text;
+   category: InstructorCategory;
+   hourlyRate: nat;
+   name: text;
+   photo: opt ExternalBlob;
+   subjects: vec text;
+ };
+type InstructorProfile = 
+ record {
+   badgeType: opt BadgeType;
+   bio: text;
+   category: InstructorCategory;
+   createdAt: int;
+   hourlyRate: nat;
+   name: text;
+   photo: opt ExternalBlob;
+   "principal": principal;
+   ratingAverage: float64;
+   ratingCount: nat;
+   subjects: vec text;
+   verificationNotes: text;
+   verificationStatus: VerificationStatus;
+ };
+type InstructorCategory = 
+ variant {
+   academic;
+   gym;
+   sports;
+   yoga;
+ };
+type ExternalBlob = blob;
+type CredentialStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type CredentialReviewInput = 
+ record {
+   credentialId: nat;
+   notes: text;
+   status: CredentialStatus;
+ };
+type Credential = 
+ record {
+   adminNotes: text;
+   id: nat;
+   imageBlob: ExternalBlob;
+   instructorPrincipal: principal;
+   reviewedAt: opt int;
+   status: CredentialStatus;
+   submittedAt: int;
+ };
+type BookingStatus = 
+ variant {
+   cancelled;
+   completed;
+   upcoming;
+ };
+type BookingInput = 
+ record {
+   instructorPrincipal: principal;
+   priceInCents: nat;
+   sessionDate: int;
+   sessionMode: SessionMode;
+   slotId: nat;
+ };
+type Booking = 
+ record {
+   bookingStatus: BookingStatus;
+   commissionPercent: nat;
+   createdAt: int;
+   id: nat;
+   instructorPrincipal: principal;
+   paymentStatus: PaymentStatus;
+   priceInCents: nat;
+   sessionDate: int;
+   sessionMode: SessionMode;
+   sessionNotes: text;
+   slotId: nat;
+   stripeSessionId: opt text;
+   studentPrincipal: principal;
+ };
+type BadgeType = 
+ variant {
+   certification;
+   degree;
+ };
+type AvailabilitySlot = 
+ record {
+   dayOfWeek: nat;
+   endHour: nat;
+   endMinute: nat;
+   id: nat;
+   instructorPrincipal: principal;
+   isActive: bool;
+   startHour: nat;
+   startMinute: nat;
+ };
+type ApprovalStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  activateUser: (userId: principal) -> (variant {
+                                          err: text;
+                                          ok;
+                                        });
+  addAvailabilitySlot: (dayOfWeek: nat, startHour: nat, startMinute: 
+   nat, endHour: nat, endMinute: nat) -> (nat);
+  assignCallerUserRole: (user: principal, role: UserRole__1) -> ();
+  cancelBooking: (bookingId: nat) -> ();
+  completeBooking: (bookingId: nat, sessionNotes: text) -> ();
+  confirmBookingPayment: (bookingId: nat, stripeSessionId: text) -> ();
+  createBooking: (input: BookingInput) -> (nat);
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  createVideoRoom: (bookingId: nat) -> (text);
+  deactivateAvailabilitySlot: (slotId: nat) -> ();
+  deleteUser: (userId: principal) -> (variant {
+                                        err: text;
+                                        ok;
+                                      });
+  endSession: (bookingId: nat) -> ();
+  getAvailabilitySlots: (instructorPrincipal: principal) ->
+   (vec AvailabilitySlot) query;
+  getBooking: (bookingId: nat) -> (opt Booking) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole__1) query;
+  getCommissionPercent: () -> (nat) query;
+  getInstructorProfile: ("principal": principal) ->
+   (opt InstructorProfile) query;
+  getInstructorReviews: (instructorPrincipal: principal) ->
+   (vec Review) query;
+  getMyBookingsAsInstructor: () -> (vec Booking) query;
+  getMyBookingsAsStudent: () -> (vec Booking) query;
+  getMyCredentials: () -> (vec Credential) query;
+  getMyInstructorProfile: () -> (opt InstructorProfile) query;
+  getMyProfile: () -> (opt UserProfile) query;
+  getMyReviews: () -> (vec Review) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  getUserById: (userId: principal) -> (opt UserProfile) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  getUserStats: () -> (UserStats) query;
+  getVideoRoom: (bookingId: nat) -> (opt VideoSessionRoom) query;
+  getVideoRoomByCode: (roomCode: text) -> (opt VideoSessionRoom) query;
+  initAdmin: () -> (bool);
+  isCallerAdmin: () -> (bool) query;
+  isCallerApproved: () -> (bool) query;
+  isRegistered: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  listAllBookings: () -> (vec Booking) query;
+  listAllCredentials: () -> (vec Credential) query;
+  listApprovals: () -> (vec UserApprovalInfo) query;
+  listInstructors: () -> (vec InstructorProfile) query;
+  listInstructorsByCategory: (category: InstructorCategory) ->
+   (vec InstructorProfile) query;
+  listUserProfiles: () -> (vec UserProfile) query;
+  pollSignals: (bookingId: nat, afterTimestamp: int) ->
+   (vec VideoSignal) query;
+  requestApproval: () -> ();
+  reviewCredential: (input: CredentialReviewInput) -> ();
+  reviewInstructorVerification: (instructorPrincipal: principal, status:
+   VerificationStatus, notes: text) -> ();
+  saveCallerUserProfile: (input: UserProfileInput) -> ();
+  saveInstructorProfile: (input: InstructorProfileInput) -> ();
+  sendSignal: (bookingId: nat, signalType: text, payload: text) -> ();
+  setApproval: (user: principal, status: ApprovalStatus) -> ();
+  setCommissionPercent: (percent: nat) -> ();
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  setUserRole: (user: principal, role: UserRole) -> (variant {
+                                                       err: text;
+                                                       ok;
+                                                     });
+  signUp: (name: text, email: text, role: UserRole, bio: opt text, phone:
+   opt text, city: opt text) -> (variant {
+                                   err: text;
+                                   ok: UserProfile;
+                                 });
+  submitReview: (input: ReviewInput) -> (nat);
+  suspendUser: (userId: principal) -> (variant {
+                                         err: text;
+                                         ok;
+                                       });
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateAvailabilitySlot: (slotId: nat, dayOfWeek: nat, startHour: nat,
+   startMinute: nat, endHour: nat, endMinute: nat) -> ();
+  updateMyProfile: (name: opt text, email: opt text, bio: opt text, phone:
+   opt text, city: opt text) -> (variant {
+                                   err: text;
+                                   ok: UserProfile;
+                                 });
+  uploadCredential: (imageBlob: ExternalBlob) -> (nat);
+}

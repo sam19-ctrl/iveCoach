@@ -1,0 +1,185 @@
+// Version: 1.0.0
+type ApprovalStatus__944573617 = {#approved; #pending; #rejected};
+type AvailabilitySlotInternal__176174881 =
+  {
+    var dayOfWeek : Nat;
+    var endHour : Nat;
+    var endMinute : Nat;
+    id : Nat;
+    instructorPrincipal : Principal;
+    var isActive : Bool;
+    var startHour : Nat;
+    var startMinute : Nat
+  };
+type BadgeType__36752995 = {#certification; #degree};
+type BookingInternal__812515283 =
+  {
+    var bookingStatus : BookingStatus__866642965;
+    var commissionPercent : Nat;
+    createdAt : Int;
+    id : Nat;
+    instructorPrincipal : Principal;
+    var paymentStatus : PaymentStatus__769176960;
+    priceInCents : Nat;
+    sessionDate : Int;
+    sessionMode : SessionMode__389226423;
+    var sessionNotes : Text;
+    slotId : Nat;
+    var stripeSessionId : ?Text;
+    studentPrincipal : Principal
+  };
+type BookingStatus__866642965 = {#cancelled; #completed; #upcoming};
+type CredentialInternal__75041252 =
+  {
+    var adminNotes : Text;
+    id : Nat;
+    var imageBlob : ExternalBlob__671167343;
+    instructorPrincipal : Principal;
+    var reviewedAt : ?Int;
+    var status : CredentialStatus__819747319;
+    submittedAt : Int
+  };
+type CredentialStatus__819747319 = {#approved; #pending; #rejected};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__671167343 = Blob;
+type InstructorCategory__1065265440 = {#academic; #gym; #sports; #yoga};
+type InstructorProfileInternal__983116026 =
+  {
+    var badgeType : ?BadgeType__36752995;
+    var bio : Text;
+    var category : InstructorCategory__1065265440;
+    createdAt : Int;
+    var hourlyRate : Nat;
+    var name : Text;
+    var photo : ?ExternalBlob__671167343;
+    principal : Principal;
+    var ratingCount : Nat;
+    var ratingSum : Nat;
+    var subjects : [Text];
+    var verificationNotes : Text;
+    var verificationStatus : VerificationStatus__173180488
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PaymentStatus__769176960 = {#paid; #pending; #refunded};
+type ReviewInternal__609018322 =
+  {
+    bookingId : Nat;
+    var comment : Text;
+    createdAt : Int;
+    id : Nat;
+    instructorPrincipal : Principal;
+    rating : Nat;
+    studentPrincipal : Principal
+  };
+type RoomStatus__560780153 = {#active; #ended; #waiting};
+type SessionMode__389226423 = {#offline; #online};
+type StripeConfiguration__87721349 =
+  {allowedCountries : [Text]; secretKey : Text};
+type UserProfileInternal__580074259 =
+  {
+    var bio : Text;
+    var city : ?Text;
+    createdAt : Int;
+    var email : Text;
+    var name : Text;
+    var phone : ?Text;
+    var photo : ?ExternalBlob__671167343;
+    principal : Principal;
+    var role : UserRole__41952412;
+    var status : UserStatus__357598751
+  };
+type UserRole__1073662873 = {#admin; #guest; #user};
+type UserRole__41952412 = {#admin; #coach; #student; #tutor};
+type UserStatus__357598751 = {#active; #suspended};
+type VerificationStatus__173180488 = {#approved; #pending; #rejected};
+type VideoSessionRoomInternal__1064652496 =
+  {
+    bookingId : Text;
+    var endedAt : ?Int;
+    hostPrincipal : Principal;
+    iceSignals : List__415060402<VideoSignal__863046963>;
+    participantPrincipal : Principal;
+    roomCode : Text;
+    var startedAt : ?Int;
+    var status : RoomStatus__560780153
+  };
+type VideoSignal__863046963 =
+  {
+    fromPrincipal : Principal;
+    payload : Text;
+    signalType : Text;
+    timestamp : Int
+  };
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable approvalState :
+    {
+      var approvalStatus :
+        Map__605269027<Principal, ApprovalStatus__944573617>
+    };
+  stable availabilitySlots :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AvailabilitySlotInternal__176174881]];
+      var elementIndex : Nat__490723111
+    };
+  stable bookings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?BookingInternal__812515283]];
+      var elementIndex : Nat__490723111
+    };
+  stable commission : {var percent : Nat};
+  stable credentials :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CredentialInternal__75041252]];
+      var elementIndex : Nat__490723111
+    };
+  stable instructorProfiles :
+    {
+      var root :
+        Node__46230540<Principal, InstructorProfileInternal__983116026>;
+      var size : Nat__490723111
+    };
+  stable reviews :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ReviewInternal__609018322]];
+      var elementIndex : Nat__490723111
+    };
+  stable var stripeConfiguration : ?StripeConfiguration__87721349;
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfileInternal__580074259>;
+      var size : Nat__490723111
+    };
+  stable videoRooms :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?VideoSessionRoomInternal__1064652496]];
+      var elementIndex : Nat__490723111
+    }
+};
